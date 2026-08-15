@@ -1,0 +1,58 @@
+{
+  "name": "@logalitech/mcp-integration-suite",
+  "version": "0.1.0",
+  "description": "MCP server for SAP Integration Suite (Cloud Integration): explore packages and iFlows and inspect message processing logs.",
+  "type": "module",
+  "bin": {
+    "logali-mcp-integration-suite": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w",
+    "start": "node dist/index.js",
+    "test": "node --import tsx --test test/config.test.ts test/odata.test.ts",
+    "prepare": "npm run build",
+    "lint": "prettier -c \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format": "prettier -w \"src/**/*.ts\" \"test/**/*.ts\""
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sap",
+    "integration-suite",
+    "cloud-integration",
+    "cpi",
+    "odata"
+  ],
+  "author": "Logali Tech LLC",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logalitech/logali-mcp-integration-suite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/logalitech/logali-mcp-integration-suite/issues"
+  },
+  "homepage": "https://github.com/logalitech/logali-mcp-integration-suite#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "undici": "^6.19.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "prettier": "^3.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
